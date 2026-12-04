@@ -1,0 +1,494 @@
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #101010;
+    color: white;
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #181818;
+    padding: 25px 18px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-right: 1px solid #333;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #e32636;
+}
+
+.club-logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #b31325;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.sidebar h2 {
+    font-size: 19px;
+}
+
+.club-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e32636;
+    margin-top: 6px;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #aaa;
+    padding: 13px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #b31325;
+    color: white;
+}
+
+.manager-info {
+    border-top: 1px solid #333;
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.manager-info p {
+    color: #888;
+    font-size: 11px;
+}
+
+.manager-info h3 {
+    margin: 10px 0;
+}
+
+.manager-info span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 30px;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar p {
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.season {
+    background: #252525;
+    border: 1px solid #444;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.manager-avatar {
+    background: #b31325;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HERO */
+.hero {
+    min-height: 340px;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, #180609 10%, rgba(20,0,0,0.85) 50%, rgba(20,0,0,0.2)),
+        url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    border: 1px solid #52202a;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.tag {
+    background: #b31325;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 25px 0 15px;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    background: #c4142a;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ed243e;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+.stats-section,
+.match-section,
+.actions-section,
+.stadium-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading span {
+    color: #e32636;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* STATISTICS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.stat-card:hover,
+.action-card:hover {
+    border-color: #c4142a;
+    transform: translateY(-4px);
+}
+
+.stat-card p {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin: 14px 0;
+    color: #fff;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: #888;
+}
+
+/* MATCH */
+.match-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    text-align: center;
+    gap: 15px;
+}
+
+.team-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.team h3 {
+    font-size: 13px;
+}
+
+.match-details span {
+    color: #e32636;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.match-details h2 {
+    font-size: 35px;
+    margin: 10px;
+}
+
+.match-details p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* ACTION CARDS */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.action-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    padding: 22px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.action-card > span {
+    font-size: 30px;
+}
+
+.action-card h3 {
+    font-size: 16px;
+    margin: 15px 0 8px;
+}
+
+.action-card p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.action-card button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    font-size: 11px;
+}
+
+/* STADIUM */
+.stadium-card {
+    min-height: 220px;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=85");
+    background-position: center;
+    background-size: cover;
+    border: 1px solid #444;
+}
+
+.stadium-card h2 {
+    font-size: 30px;
+}
+
+.stadium-card p {
+    color: #ddd;
+    margin: 12px 0;
+}
+
+.stadium-card h3 {
+    color: #ff4355;
+    font-size: 13px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+}
+
+footer h3 {
+    color: #e32636;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    margin: 7px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1100px) {
+    .stats-grid,
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .club-logo,
+    .sidebar h2,
+    .club-label,
+    .manager-info {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .season {
+        display: none;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 22px;
+    }
+
+    .stats-grid,
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .match-card {
+        padding: 18px 8px;
+    }
+
+    .team h3 {
+        font-size: 10px;
+    }
+
+    .stadium-card h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats-grid,
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+}

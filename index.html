@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Manager World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{background:#c90016;text-align:center;padding:20px}
+nav{background:#222;padding:15px;text-align:center;color:#ff5365;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:18px}
+.section{border-left:4px solid #e60020;padding-left:12px;margin-top:30px}
+.stats,.market,.squad{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat,.player{background:#242424;padding:15px;border-radius:12px;border:1px solid #444}
+.stat h2{color:#ff4055}
+button,select{background:#d00019;color:white;border:0;padding:11px;border-radius:7px;cursor:pointer;font-weight:bold}
+select{background:#292929;border:1px solid #666}
+button:hover{background:#ff263e}
+.player p{color:#ccc}
+.price{color:#4de49a!important}
+.rating{color:#ffd34e!important}
+.sell{background:#555}
+#message{color:#4de49a}
+.pitch{
+position:relative;
+width:100%;
+max-width:600px;
+height:580px;
+margin:20px auto;
+background:#217d39;
+border:4px solid white;
+border-radius:8px;
+overflow:hidden;
+background-image:repeating-linear-gradient(
+0deg,
+#217d39 0px,
+#217d39 75px,
+#258541 75px,
+#258541 150px
+);
+}
+.pitch:before{
+content:"";
+position:absolute;
+left:0;right:0;top:50%;
+border-top:2px solid white;
+}
+.circle{
+position:absolute;
+width:100px;height:100px;
+border:2px solid white;
+border-radius:50%;
+left:50%;top:50%;
+transform:translate(-50%,-50%);
+}
+.box-top,.box-bottom{
+position:absolute;
+left:25%;width:50%;height:85px;
+border:2px solid white;
+}
+.box-top{top:0}
+.box-bottom{bottom:0}
+.player-position{
+position:absolute;
+transform:translate(-50%,-50%);
+width:72px;
+text-align:center;
+font-size:11px;
+font-weight:bold;
+cursor:pointer;
+}
+.shirt{
+width:35px;height:35px;
+background:#d00019;
+border:2px solid white;
+border-radius:9px 9px 13px 13px;
+margin:auto auto 4px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.player-position small{
+background:#111;
+padding:3px 5px;
+border-radius:4px;
+display:block;
+}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔴 MANCHESTER UNITED</h1>
+<p>FOOTBALL MANAGER WORLD</p>
+</header>
+
+<nav>CLUB DASHBOARD | TRANSFERS | TACTICS BOARD</nav>
+
+<div class="container">
+
+<h2>Welcome, Manager! 👔</h2>
+
+<div class="stats">
+<div class="stat"><p>Club</p><h2>Man United</h2></div>
+<div class="stat"><p>Transfer Budget</p><h2 id="budget">£100M</h2></div>
+<div class="stat"><p>Squad Size</p><h2 id="count">3</h2></div>
+<div class="stat"><p>Formation</p><h2 id="formationName">4-3-3</h2></div>
+</div>
+
+<h2 class="section">💰 TRANSFER MARKET</h2>
+<div class="market" id="market"></div>
+
+<h2 class="section">🔴 YOUR SQUAD</h2>
+<div class="squad" id="squad"></div>
+
+<h2 class="section">⚽ TACTICS BOARD</h2>
+<p>Choose your formation and arrange your team.</p>
+
+<select id="formation" onchange="changeFormation()">
+<option value="433">4-3-3</option>
+<option value="4231">4-2-3-1</option>
+<option value="442">4-4-2</option>
+<option value="352">3-5-2</option>
+</select>
+
+<div class="pitch">
+<div class="circle"></div>
+<div class="box-top"></div>
+<div class="box-bottom"></div>
+<div id="positions"></div>
+</div>
+
+<button onclick="saveTactics()">💾 SAVE TACTICS</button>
+<p id="message">Welcome to the tactics room!</p>
+
+</div>
+
+<footer>
+FOOTBALL MANAGER WORLD © 2026<br>
+DREAM BIG. MANAGE BETTER. WIN TROPHIES. 🔴
+</footer>
+
+<script>
+let budget=100;
+let bought=0;
+
+let squad=[
+{name:"Bruno Fernandes",position:"Midfielder",rating:88,value:0},
+{name:"Kobbie Mainoo",position:"Midfielder",rating:82,value:0},
+{name:"Amad Diallo",position:"Forward",rating:84,value:0},
+{name:"Andre Onana",position:"Goalkeeper",rating:82,value:0},
+{name:"Lisandro Martinez",position:"Defender",rating:84,value:0},
+{name:"Diogo Dalot",position:"Defender",rating:81,value:0},
+{name:"Matthijs de Ligt",position:"Defender",rating:84,value:0},
+{name:"Joshua Zirkzee",position:"Forward",rating:79,value:0},
+{name:"Casemiro",position:"Midfielder",rating:83,value:0},
+{name:"Harry Maguire",position:"Defender",rating:80,value:0},
+{name:"Noussair Mazraoui",position:"Defender",rating:82,value:0}
+];
+
+const market=[
+{name:"Jude Bellingham",position:"Midfielder",rating:91,price:90},
+{name:"Kylian Mbappe",position:"Forward",rating:94,price:150},
+{name:"Erling Haaland",position:"Striker",rating:93,price:120},
+{name:"Vinicius Jr",position:"Forward",rating:92,price:110},
+{name:"Declan Rice",position:"Midfielder",rating:89,price:85},
+{name:"Lamine Yamal",position:"Forward",rating:90,price:100},
+{name:"Victor Osimhen",position:"Striker",rating:88,price:75},
+{name:"Alessandro Bastoni",position:"Defender",rating:88,price:65}
+];
+
+const formations={
+433:[
+["GK",50,92],["LB",15,76],["CB",38,76],["CB",62,76],["RB",85,76],
+["CM",25,53],["CM",50,59],["CM",75,53],
+["LW",18,25],["ST",50,15],["RW",82,25]
+],
+4231:[
+["GK",50,92],["LB",15,76],["CB",38,76],["CB",62,76],["RB",85,76],
+["CDM",35,60],["CDM",65,60],
+["LW",18,36],["CAM",50,43],["RW",82,36],["ST",50,15]
+],
+442:[
+["GK",50,92],["LB",15,76],["CB",38,76],["CB",62,76],["RB",85,76],
+["LM",15,49],["CM",38,55],["CM",62,55],["RM",85,49],
+["ST",35,18],["ST",65,18]
+],
+352:[
+["GK",50,92],["CB",25,76],["CB",50,76],["CB",75,76],
+["LWB",12,53],["CM",32,56],["CM",50,62],["CM",68,56],["RWB",88,53],
+["ST",35,20],["ST",65,20]
+]
+};
+
+function render(){
+document.getElementById("budget").textContent="£"+budget+"M";
+document.getElementById("count").textContent=squad.length;
+
+document.getElementById("market").innerHTML=market.map((p,i)=>`
+<div class="player">
+<h3>${p.name}</h3>
+<p>${p.position}</p>
+<p class="rating">⭐ ${p.rating}</p>
+<p class="price">£${p.price}M</p>
+<button onclick="buy(${i})" ${p.sold?"disabled":""}>
+${p.sold?"Purchased":"Buy Player"}
+</button>
+</div>`).join("");
+
+document.getElementById("squad").innerHTML=squad.map((p,i)=>`
+<div class="player">
+<h3>🔴 ${p.name}</h3>
+<p>${p.position}</p>
+<p class="rating">⭐ ${p.rating}</p>
+${p.value>0?`<button class="sell" onclick="sell(${i})">Sell Player</button>`:""}
+</div>`).join("");
+}
+
+function buy(i){
+let p=market[i];
+if(p.sold)return;
+if(budget<p.price){
+document.getElementById("message").textContent="❌ Not enough money!";
+return;
+}
+budget-=p.price;
+squad.push({...p,value:p.price});
+p.sold=true;
+bought++;
+document.getElementById("message").textContent=p.name+" joined United!";
+render();
+renderPitch();
+}
+
+function sell(i){
+let p=squad[i];
+if(p.value<=0)return;
+budget+=Math.round(p.value*.8);
+let original=market.find(x=>x.name===p.name);
+if(original)original.sold=false;
+squad.splice(i,1);
+bought--;
+render();
+renderPitch();
+}
+
+let currentFormation="433";
+
+function changeFormation(){
+currentFormation=document.getElementById("formation").value;
+document.getElementById("formationName").textContent=
+document.getElementById("formation").selectedOptions[0].text;
+renderPitch();
+}
+
+function renderPitch(){
+let spots=formations[currentFormation];
+let eleven=squad.slice(0,11);
+document.getElementById("positions").innerHTML=spots.map((spot,i)=>{
+let player=eleven[i];
+return `
+<div class="player-position" style="left:${spot[1]}%;top:${spot[2]}%">
+<div class="shirt">${player?player.rating:"+"}</div>
+<small>${player?player.name:spot[0]}</small>
+</div>`;
+}).join("");
+}
+
+function saveTactics(){
+localStorage.setItem("unitedFormation",currentFormation);
+localStorage.setItem("unitedSquad",JSON.stringify(squad));
+document.getElementById("message").textContent="✅ Your tactics have been saved!";
+}
+
+render();
+renderPitch();
+</script>
+
+</body>
+</html>
